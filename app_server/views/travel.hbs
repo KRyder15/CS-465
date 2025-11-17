@@ -1,0 +1,15 @@
+{{> header }}
+
+<h1>Available Trips</h1>
+
+<ul>
+  {{#each trips}}
+    <li>
+      <h2>{{this.name}}</h2>
+      <p>Length: {{this.length}}</p>
+      <p>Price: {{this.price}}</p>
+    </li>
+  {{/each}}
+</ul>
+
+{{> footer }}
