@@ -1,0 +1,32 @@
+[
+  {
+    "code": "BALI001",
+    "name": "Bali Getaway",
+    "length": "7 nights",
+    "start": "2025-01-14",
+    "resort": "Beachside Resort",
+    "perPerson": 799.99,
+    "image": "bali.jpg",
+    "description": "Bali Getaway – JSON rendering test trip from trips.json."
+  },
+  {
+    "code": "JAPAN002",
+    "name": "Japan Explorer",
+    "length": "10 nights",
+    "start": "2025-03-01",
+    "resort": "Tokyo Central Hotel",
+    "perPerson": 1099.99,
+    "image": "japan.jpg",
+    "description": "Japan Explorer – JSON rendering test trip from trips.json."
+  },
+  {
+    "code": "PARIS003",
+    "name": "Paris City Lights",
+    "length": "5 nights",
+    "start": "2025-04-10",
+    "resort": "Hotel du Centre",
+    "perPerson": 899.5,
+    "image": "paris.jpg",
+    "description": "Paris City Lights – JSON rendering test trip from trips.json."
+  }
+]

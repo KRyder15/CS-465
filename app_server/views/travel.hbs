@@ -1,15 +1,23 @@
 {{> header }}
 
-<h1>Available Trips</h1>
+<div class="container">
+  <h1>Available Trips</h1>
 
-<ul>
-  {{#each trips}}
-    <li>
-      <h2>{{this.name}}</h2>
-      <p>Length: {{this.length}}</p>
-      <p>Price: {{this.price}}</p>
-    </li>
-  {{/each}}
-</ul>
+  <ul>
+    {{#each trips}}
+      <li class="trip-item">
+        <h2>{{name}}</h2>
+
+        <p><strong>Description:</strong> {{description}}</p>
+        <p><strong>Length:</strong> {{length}}</p>
+        <p><strong>Start Date:</strong> {{start}}</p>
+        <p><strong>Resort:</strong> {{resort}}</p>
+        <p><strong>Price Per Person:</strong> ${{perPerson}}</p>
+
+        <img src="/images/{{image}}" alt="{{name}}" style="max-width: 250px; margin-top: 10px;">
+      </li>
+    {{/each}}
+  </ul>
+</div>
 
 {{> footer }}

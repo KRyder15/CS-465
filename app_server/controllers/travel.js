@@ -1,14 +1,16 @@
-const travelList = (req, res) => {
+const fs = require('fs');
+
+const trips = JSON.parse(
+  fs.readFileSync('./data/trips.json', 'utf8')
+);
+
+const travel = function (req, res) {
   res.render('travel', {
     title: 'Travlr Getaways - Travel',
-    trips: [
-      { name: 'Tropical Paradise', length: '7 nights', price: '$999' },
-      { name: 'Mountain Escape', length: '5 nights', price: '$799' },
-      { name: 'City Lights Tour', length: '3 nights', price: '$499' }
-    ]
+    trips: trips
   });
 };
 
 module.exports = {
-  travelList
+  travel
 };
