@@ -13,8 +13,13 @@ const newsRouter = require('./app_server/routes/news');
 const aboutRouter = require('./app_server/routes/about');
 const contactRouter = require('./app_server/routes/contact');
 
+require('./app_api/models/db');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const apiRouter = require('./app_api/routes');
+app.use('/api', apiRouter);
 
 // Handlebars view engine setup
 const viewsPath = path.join(__dirname, 'app_server', 'views');

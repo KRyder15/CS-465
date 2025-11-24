@@ -1,0 +1,32 @@
+[
+  {
+    "code": "T001",
+    "name": "Rocky Mountain Adventure",
+    "length": "7 nights",
+    "start": "2025-06-01T00:00:00.000Z",
+    "resort": "Aspen Lodge",
+    "perPerson": "1299.00",
+    "image": "rocky-mountain.jpg",
+    "description": "Experience breathtaking views and guided hikes in the Rockies."
+  },
+  {
+    "code": "T002",
+    "name": "Caribbean Beach Escape",
+    "length": "5 nights",
+    "start": "2025-07-15T00:00:00.000Z",
+    "resort": "Coral Sands Resort",
+    "perPerson": "999.00",
+    "image": "caribbean-beach.jpg",
+    "description": "Relax on white sand beaches with all-inclusive amenities."
+  },
+  {
+    "code": "T003",
+    "name": "European City Tour",
+    "length": "10 nights",
+    "start": "2025-09-01T00:00:00.000Z",
+    "resort": "Continental Suites",
+    "perPerson": "1799.00",
+    "image": "european-city.jpg",
+    "description": "Visit multiple classic European cities with guided tours."
+  }
+]
