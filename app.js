@@ -15,6 +15,8 @@ const contactRouter = require('./app_server/routes/contact');
 
 require('./app_api/models/db');
 
+require('./app_server/models/db');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
