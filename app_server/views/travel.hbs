@@ -14,7 +14,9 @@
         <p><strong>Resort:</strong> {{resort}}</p>
         <p><strong>Price Per Person:</strong> ${{perPerson}}</p>
 
-        <img src="/images/{{image}}" alt="{{name}}" style="max-width: 250px; margin-top: 10px;">
+        <a href="/api/trips/{{code}}">
+          <img src="/images/{{image}}" alt="{{name}}" style="max-width: 250px; margin-top: 10px;">
+        </a>
       </li>
     {{/each}}
   </ul>

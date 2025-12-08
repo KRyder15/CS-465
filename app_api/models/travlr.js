@@ -1,18 +1,14 @@
 const mongoose = require('mongoose');
 
-// Define the trip schema
 const tripSchema = new mongoose.Schema({
-  code:       { type: String, required: true, index: true },
-  name:       { type: String, required: true, index: true },
-  length:     { type: String, required: true },
-  start:      { type: Date,   required: true },
-  resort:     { type: String, required: true },
-  perPerson:  { type: String, required: true },
-  image:      { type: String, required: true },
-  description:{ type: String, required: true }
+  code: { type: String, required: true, unique: true },
+  name: { type: String, required: true },
+  length: { type: String },
+  start: { type: Date },
+  resort: { type: String },
+  perPerson: { type: Number },
+  image: { type: String },
+  description: { type: String }
 });
 
-// Note: collection name will be 'trips'
-const Trip = mongoose.model('trips', tripSchema);
-
-module.exports = Trip;
+mongoose.model('trips', tripSchema, 'trips');

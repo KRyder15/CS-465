@@ -1,9 +1,16 @@
 const express = require('express');
 const router = express.Router();
 
-const tripsController = require('../controllers/trips');
+const ctrlTrips = require('../controllers/trips');
 
 // GET /api/trips
-router.get('/trips', tripsController.tripsList);
+router
+  .route('/trips')
+  .get(ctrlTrips.tripsList);
+
+// GET /api/trips/:tripCode
+router
+  .route('/trips/:tripCode')
+  .get(ctrlTrips.tripsFindByCode);
 
 module.exports = router;
