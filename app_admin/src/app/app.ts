@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
-import { TripListingComponent } from './trip-listing/trip-listing.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TripListingComponent],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [RouterOutlet],
+  templateUrl: './app.html'
 })
-export class AppComponent {
-  title = 'Travlr Admin';
-}
+export class App {}

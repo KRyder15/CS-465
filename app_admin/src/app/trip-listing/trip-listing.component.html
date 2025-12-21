@@ -1,6 +1,12 @@
-<!-- <pre>{{ trips | json }}</pre> -->
-<div class="row">
-  <div *ngFor="let trip of trips" class="col-md-4">
-    <app-trip-card [trip]="trip" class="card-deck mt-2"></app-trip-card>
+<div class="container mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Trips</h2>
+    <a class="btn btn-primary" [routerLink]="['/add']">Add Trip</a>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let trip of trips">
+      <app-trip-card [trip]="trip" (remove)="removeTrip($event)"></app-trip-card>
+    </div>
   </div>
 </div>

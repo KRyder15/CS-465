@@ -1,0 +1,20 @@
+<div class="container mt-4" *ngIf="updatedTrip; else missing">
+  <div class="alert alert-success">Trip updated successfully.</div>
+
+  <h4 class="mb-3">{{ updatedTrip.name }} ({{ updatedTrip.code }})</h4>
+
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Resort:</strong> {{ updatedTrip.resort }}</li>
+    <li class="list-group-item"><strong>Length:</strong> {{ updatedTrip.length }}</li>
+    <li class="list-group-item"><strong>Per Person:</strong> {{ updatedTrip.perPerson | currency:'USD':'symbol' }}</li>
+  </ul>
+
+  <a class="btn btn-primary" routerLink="/">Back to Listing</a>
+</div>
+
+<ng-template #missing>
+  <div class="container mt-4">
+    <div class="alert alert-warning">No updated trip data found. Go back and edit a trip first.</div>
+    <a class="btn btn-primary" routerLink="/">Back to Listing</a>
+  </div>
+</ng-template>

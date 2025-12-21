@@ -1,0 +1,14 @@
+<h2>Add Trip</h2>
+
+<form (ngSubmit)="save()">
+  <input class="form-control mb-2" placeholder="Code" [(ngModel)]="trip.code" name="code">
+  <input class="form-control mb-2" placeholder="Name" [(ngModel)]="trip.name" name="name">
+  <input class="form-control mb-2" placeholder="Length" [(ngModel)]="trip.length" name="length">
+  <input class="form-control mb-2" placeholder="Resort" [(ngModel)]="trip.resort" name="resort">
+  <input class="form-control mb-2" type="number" placeholder="Price" [(ngModel)]="trip.perPerson" name="perPerson">
+  <input class="form-control mb-2" placeholder="Image" [(ngModel)]="trip.image" name="image">
+  <textarea class="form-control mb-3" placeholder="Description" [(ngModel)]="trip.description" name="description"></textarea>
+
+  <button class="btn btn-primary me-2" type="submit">Save</button>
+  <a class="btn btn-secondary" routerLink="/">Cancel</a>
+</form>

@@ -1,19 +1,16 @@
-<div class="card mb-4">
-  <div class="card-header">{{ trip.name }}</div>
-
-  <img
-    class="card-img-top"
-    [src]="'assets/images/' + trip.image"
-    alt="trip thumbnail"
-  />
+<div class="card h-100">
+  <img class="card-img-top" [src]="'assets/images/' + trip.image" [alt]="trip.name">
 
   <div class="card-body">
-    <h6 class="card-subtitle mb-2 text-muted">{{ trip.resort }}</h6>
+    <h5 class="card-title">{{ trip.name }}</h5>
 
-    <p class="card-subtitle mt-3 mb-3 text-muted">
-      {{ trip.length }} only {{ trip.perPerson | currency:'USD':'symbol' }} per person
-    </p>
+    <div class="card-text" [innerHTML]="trip.description"></div>
 
-    <p class="card-text" [innerHTML]="trip.description"></p>
+    <p class="card-text"><strong>Code:</strong> {{ trip.code }}</p>
+    <p class="card-text"><strong>Length:</strong> {{ trip.length }}</p>
+    <p class="card-text"><strong>Per Person:</strong> {{ trip.perPerson }}</p>
+
+    <a class="btn btn-primary me-2" [routerLink]="['/edit', trip.code]">Edit</a>
+    <button type="button" class="btn btn-danger" (click)="onRemove()">Remove</button>
   </div>
 </div>
