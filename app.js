@@ -1,8 +1,17 @@
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const hbs = require('hbs');
+
+// Load API database connection + models FIRST (register schemas here)
+require('./app_api/models/db');
+
+// Passport must be loaded AFTER models are registered
+const passport = require('passport');
+require('./app_api/config/passport');
 
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
@@ -11,9 +20,6 @@ const mealsRouter = require('./app_server/routes/meals');
 const newsRouter = require('./app_server/routes/news');
 const aboutRouter = require('./app_server/routes/about');
 const contactRouter = require('./app_server/routes/contact');
-
-// Load API database connection (do this once)
-require('./app_api/models/db');
 
 // Load API router (declare once)
 const apiRouter = require('./app_api/routes/index');
@@ -33,6 +39,7 @@ hbs.registerPartials(partialsPath);
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(passport.initialize());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -45,7 +52,19 @@ app.use('/news', newsRouter);
 app.use('/about', aboutRouter);
 app.use('/contact', contactRouter);
 
-// API routes (mount once)
+// CORS headers for API (Authorization header for JWT)
+app.use('/api', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header(
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept, Authorization'
+  );
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+  if (req.method === 'OPTIONS') return res.sendStatus(200);
+  next();
+});
+
+// API routes
 app.use('/api', apiRouter);
 
 // Start the server

@@ -19,3 +19,4 @@ mongoose.connection.on('disconnected', () => {
 
 // Load models
 require('./travlr');
+require('./user');
