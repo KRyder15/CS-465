@@ -543,3 +543,15 @@ hr {
 #connect a.googleplus:hover {
 	background-position: 0 -197px;
 }
+
+/* FORCE sandy/beige background on non-home pages (debug + final) */
+#contents.inner-page,
+#contents.inner-page > .body,
+#contents.inner-page > .body > .rooms {
+	background: #e8dcc6 !important;
+}
+
+/* Debug: makes it obvious the selector is matching */
+#contents.inner-page {
+	outline: 4px solid #2c9688 !important;
+}

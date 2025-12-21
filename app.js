@@ -13,13 +13,8 @@ require('./app_api/models/db');
 const passport = require('passport');
 require('./app_api/config/passport');
 
+// MVC router (customer-facing)
 const indexRouter = require('./app_server/routes/index');
-const travelRouter = require('./app_server/routes/travel');
-const roomsRouter = require('./app_server/routes/rooms');
-const mealsRouter = require('./app_server/routes/meals');
-const newsRouter = require('./app_server/routes/news');
-const aboutRouter = require('./app_server/routes/about');
-const contactRouter = require('./app_server/routes/contact');
 
 // Load API router (declare once)
 const apiRouter = require('./app_api/routes/index');
@@ -27,7 +22,7 @@ const apiRouter = require('./app_api/routes/index');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Handlebars setup
+// Handlebars (hbs) setup
 const viewsPath = path.join(__dirname, 'app_server', 'views');
 const partialsPath = path.join(viewsPath, 'partials');
 
@@ -43,14 +38,8 @@ app.use(passport.initialize());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// MVC routes
+// MVC routes (ALL customer pages handled in indexRouter)
 app.use('/', indexRouter);
-app.use('/travel', travelRouter);
-app.use('/rooms', roomsRouter);
-app.use('/meals', mealsRouter);
-app.use('/news', newsRouter);
-app.use('/about', aboutRouter);
-app.use('/contact', contactRouter);
 
 // CORS headers for API (Authorization header for JWT)
 app.use('/api', (req, res, next) => {
